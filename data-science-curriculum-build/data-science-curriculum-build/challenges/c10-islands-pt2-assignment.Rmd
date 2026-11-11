@@ -47,6 +47,9 @@ library(tidyverse)
 library(rsample)
 
 # TODO: Include any other packages you need
+library(readr)
+
+
 ```
 
 ### __q1__ Planning a study (TEAMWORK)
@@ -57,6 +60,7 @@ While you provided this plan in c08 (Part 1), please include your plan here. In 
 
 - (What population are you going to study?)
   - All of the Islanders? Only the residents of Helvig? Participants meeting certain criteria (in which case, you need to list *covariates*)?
+  
 
 #### Quantity of interest
 
@@ -71,28 +75,63 @@ While you provided this plan in c08 (Part 1), please include your plan here. In 
 
 The Islands allows you to ask islanders to complete tasks. If you just take measurements on your participants, then it's an *observational study*. But if you also introduce something that's meant to change the outcome of a measurement (e.g., drinking coffee before taking a test), that's called an *experimental study*. You need to decide whether your study is observational or experimental.
 
-- (Observation or experiment?)
+- This is an observational study, we are only collecting survey responses from participants
 
 #### Question / Hypothesis
 
 - (Write your question / hypothesis here)
   - This could be an observational question, like "How are X and Y related in the population?"
   - This could be an experimental question, like "What effect does X have on Y in the population?"
+  What is the difference in tiredness between 
 
 #### Sampling plan
 
 - (What steps will you take to collect the data?)
   - Be specific. For instance, if you're going to collect a random sample, how will you enumerate all of the things to be sampled?
+  we will randomly generate a list of 25 households to be surveyed in each town
+  there were 833 houses total on the island 
   - Write a protocol. Document step-by-step instructions that your team will follow. That way, you can feasibly split up data collection among the whole team, while making sure each team member doesn't make ad hoc decisions that introduce bias into your results.
 - (How will you ensure the data is representative of your chosen population?)
 - (For experiments only: How will you ensure any effects you observe are due to the treatment, and not due to other factors?)
 - (How will you choose your sample size?)
   - This should be a mix of how confident you want to be in your results, and what is actually *feasible* for your research team.
+  
 
 ### __q2__ EDA
 
 Conduct an EDA on your data. Add as many code chunks as you need. Ensure your EDA gives enough context of the data for us to understand what comes next in this report.
+```{r}
+C10_data<-read.csv("/Users/rcramer/Desktop/FA26/Data Science/GitHub/Data-science/Data-science/data-science-curriculum-build/data-science-curriculum-build/challenges/data/C10_new.csv")
+C10_data<-C10_data %>% drop_na()
+```
+```{r}
 
+C10_data|>ggplot(aes(as.factor(Tiredness),Minutes))+
+  geom_boxplot()+
+  xlab("Tiredness")+
+  ylab("Minutes Exercise")
+```
+```{r}
+C10_data|>ggplot(aes(Tiredness, fill=Sex))+
+  geom_bar(position= "dodge")
+  
+C10_data|>ggplot(aes( cut_interval(Age, n=4), fill=Sex))+
+  geom_bar(position= "dodge")+
+  xlab("Age")
+
+  
+```
+```{r}
+C10_data|>ggplot(aes(cut_interval(Age, n=4),Minutes, fill=Sex))+
+  geom_violin()+
+  xlab("Age")+
+  ylab("Minutes Exercise")
+C10_data|>ggplot(aes(cut_interval(Age, n=4),Tiredness, fill=Sex))+
+  geom_violin()+
+  xlab("Age")+
+  ylab("Tiredness")
+
+```
 ### __q3__ Key Analyses
 
 Present the key analyses that support your questions / hypotheses. This could include summary statistics (e.g., a proportion of Islanders), grouped summary statistics (e.g., a proportion for group A, and for group B), or visualizations (e.g., a histogram). This section should be short, and every analysis should directly relate to q4.
