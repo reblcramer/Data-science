@@ -110,6 +110,10 @@ C10_data|>ggplot(aes(as.factor(Tiredness),Minutes))+
   geom_boxplot()+
   xlab("Tiredness")+
   ylab("Minutes Exercise")
+C10_data|>ggplot(aes(as.factor(Tiredness),Minutes))+
+  geom_violin()+
+  xlab("Tiredness")+
+  ylab("Minutes Exercise")
 ```
 ```{r}
 C10_data|>ggplot(aes(Tiredness, fill=Sex))+
@@ -118,6 +122,8 @@ C10_data|>ggplot(aes(Tiredness, fill=Sex))+
 C10_data|>ggplot(aes( cut_interval(Age, n=4), fill=Sex))+
   geom_bar(position= "dodge")+
   xlab("Age")
+
+
 
   
 ```
@@ -129,6 +135,17 @@ C10_data|>ggplot(aes(cut_interval(Age, n=4),Minutes, fill=Sex))+
 C10_data|>ggplot(aes(cut_interval(Age, n=4),Tiredness, fill=Sex))+
   geom_violin()+
   xlab("Age")+
+  ylab("Tiredness")
+
+```
+```{r}
+C10_data|>ggplot(aes(cut_interval(Age, n=4),Minutes, fill=Sex))+
+  geom_col(position= "dodge")+
+  xlab("Age")+
+  ylab("Minutes Exercise")
+C10_data|>ggplot(aes(cut_interval(Age, n=4),Tiredness, fill=Sex))+
+  geom_col(position= "dodge")+
+  xlab("Age") +
   ylab("Tiredness")
 
 ```
