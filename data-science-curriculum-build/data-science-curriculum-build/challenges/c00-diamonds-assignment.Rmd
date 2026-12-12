@@ -62,8 +62,8 @@ diamonds %>%
 **Observations**:
 
 
-- most diamonds are 0-3 carat, and theres a significant jump in the max price of diamond above 1 carat
-- a lot of diamonds seem to fall on the whole number carat lines
+- Most diamonds are 0-3 carat, and there's a significant jump in the max price of diamond above 1 carat.
+- A lot of diamonds seem to fall on the whole number carat lines.
 
 ### __q2__ Create a visualization showing variables `carat`, `price`, and `cut` simultaneously. Experiment with which variable you assign to which aesthetic (`x`, `y`, etc.) to find an effective visual.
 

@@ -91,6 +91,7 @@ Let's try to distinguish between these two possibilities.
 
 ```{r q4-task}
 ## TODO: Devise your own way to test the hypothesis posed above.
+
 ```
 
 **Observations**
@@ -103,6 +104,7 @@ Between the two hypotheses:
 which is most plausible, based on your results?
 
 - (Your response here)
+unprocessed version of subject race, most race are just renamed ie black to AFRICAN AMERICAN
 
 ## Vis
 <!-- ------------------------- -->
@@ -169,11 +171,17 @@ fit_q7 %>% tidy()
 **Observations**:
 
 - Which `subject_race` level has the highest probability of being arrested, according to this model? Which has the lowest probability?
-  - (Your response here)
+  - Hispanic subjects were arrested most frequently while Asian and Pacific Islanders were arrested least frequently
 - What could explain this difference in probabilities of arrest across race? List **multiple** possibilities.
   - (Your response here)
+  - officer assumptions based on race
+  - likelihood different races are to consent to search
+  - arrests may be higher in certain districts which have different demographics
+  -
 - Look at the set of variables in the dataset; do any of the columns relate to a potential explanation you listed?
-  - (Your response here)
+  - latitude and longitude columns exist but are most frequently empty
+  - percentage of vehicles officers cite probable cause to search
+  - no data to support consented vs declined searches
 
 One way we can explain differential arrest rates is to include some measure indicating the presence of an arrestable offense. We'll do this in a particular way in the next task.
 
@@ -193,6 +201,8 @@ fit_q8 %>% tidy()
   - (Your response here)
 
 ### __q9__ Go deeper: Pose at least one more question about the data and fit at least one more model in support of answering that question.
+
+Is the ratio of citations to warnings dependent on race?
 
 **Observations**:
 

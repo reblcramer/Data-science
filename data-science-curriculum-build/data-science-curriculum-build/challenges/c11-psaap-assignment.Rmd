@@ -72,11 +72,13 @@ Figure 1. An example simulation, frozen at a specific point in time. An initial 
 
 ```{r q1-task}
 ## TODO: Perform your initial checks
+glimpse(df_psaap)
+summary(df_psaap)
 ```
 
 **Observations**:
-
-- (Take notes here!)
+there are a lot of variables
+- 
 
 The important variables in this dataset are:
 
@@ -113,6 +115,8 @@ The primary output of interest is `T_norm = (avg_T - T_f) / T_f`, the normalized
 ## TODO: Visualize the data in df_psaap with T_norm against x;
 ##       design your visual to handle the multiple simulations,
 ##       each identified by different values of idx
+df_psaap|> ggplot(aes(x,T_norm,color=as.factor(idx)))+
+  geom_line()
 ```
 
 ## Modeling
