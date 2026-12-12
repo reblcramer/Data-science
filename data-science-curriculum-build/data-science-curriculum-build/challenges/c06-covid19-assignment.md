@@ -2603,12 +2603,12 @@ df_q3
     ## 2324 0500000US45015            Berkeley County, South Carolina          209065
     ## 2325 0500000US45017             Calhoun County, South Carolina           14713
     ## 2326 0500000US45019          Charleston County, South Carolina          394708
-    ## 2327 0500000US45021            Cherokee County, South Carolina           56711
+    ## 2327        Clarendon County, South Carolina           34017
+    ## 2331 0500000US45029            Colleton County, South Carolina           37568
+    ## 2332 0500000US45031         0500000US45021            Cherokee County, South Carolina           56711
     ## 2328 0500000US45023             Chester County, South Carolina           32326
     ## 2329 0500000US45025        Chesterfield County, South Carolina           46024
-    ## 2330 0500000US45027           Clarendon County, South Carolina           34017
-    ## 2331 0500000US45029            Colleton County, South Carolina           37568
-    ## 2332 0500000US45031          Darlington County, South Carolina           67253
+    ## 2330 0500000US45027     Darlington County, South Carolina           67253
     ## 2333 0500000US45033              Dillon County, South Carolina           30871
     ## 2334 0500000US45035          Dorchester County, South Carolina          155474
     ## 2335 0500000US45037           Edgefield County, South Carolina           26769

@@ -102,28 +102,21 @@ df_titanic <- as_tibble(Titanic)
 
 ``` r
 ## TASK: Perform a `glimpse` of df_titanic
-df_titanic
+df_titanic |> glimpse()
 ```
 
-    ## # A tibble: 32 × 5
-    ##    Class Sex    Age   Survived     n
-    ##    <chr> <chr>  <chr> <chr>    <dbl>
-    ##  1 1st   Male   Child No           0
-    ##  2 2nd   Male   Child No           0
-    ##  3 3rd   Male   Child No          35
-    ##  4 Crew  Male   Child No           0
-    ##  5 1st   Female Child No           0
-    ##  6 2nd   Female Child No           0
-    ##  7 3rd   Female Child No          17
-    ##  8 Crew  Female Child No           0
-    ##  9 1st   Male   Adult No         118
-    ## 10 2nd   Male   Adult No         154
-    ## # ℹ 22 more rows
+    ## Rows: 32
+    ## Columns: 5
+    ## $ Class    <chr> "1st", "2nd", "3rd", "Crew", "1st", "2nd", "3rd", "Crew", "1s…
+    ## $ Sex      <chr> "Male", "Male", "Male", "Male", "Female", "Female", "Female",…
+    ## $ Age      <chr> "Child", "Child", "Child", "Child", "Child", "Child", "Child"…
+    ## $ Survived <chr> "No", "No", "No", "No", "No", "No", "No", "No", "No", "No", "…
+    ## $ n        <dbl> 0, 0, 35, 0, 0, 0, 17, 0, 118, 154, 387, 670, 4, 13, 89, 3, 5…
 
 **Observations**: shows all combinations of groupings of variables
 
-- (List all variables here) Class Sex Age Survived n: number people in
-  each combination of groups
+- (List all variables here) Class, Sex, Age, Survived, n: number people
+  in each combination of groups
 
 ### **q2** Skim the [Wikipedia article](https://en.wikipedia.org/wiki/RMS_Titanic) on the RMS Titanic, and look for a total count of souls aboard. Compare against the total computed below. Are there any differences? Are those differences large or small? What might account for those differences?
 
@@ -145,9 +138,12 @@ df_titanic %>% summarize(total = sum(n))
   - (Your response here) the count of passengers on wikipedia is 2208, 7
     higher than the count in this dataset
 - If yes, what might account for those differences?
-  - People who cancelled trips last minute were wrongfully included on
-    the ships passenger list, and passengers who traveled under aliases
-    may have been double counted.
+  - A stowaway or last minute booking may have left someone off the
+    previous dataset, which was later reported by someone who knew they
+    boarded the ship.
+  - There may have been people who authorities could not confirm boarded
+    the ship following the disaster leaving multiple estimates of the
+    number of passengers.
   - …
 
 ### **q3** Create a plot showing the count of persons who *did* survive, along with aesthetics for `Class` and `Sex`. Document your observations below.
@@ -165,7 +161,9 @@ df_titanic %>% filter(Survived=='Yes') %>%
 
 **Observations**:
 
-- Write your observations here
+- The largest group of survivors was male crew members, which I wasn’t
+  expecting. More 3rd class men survived than 1st or 2nd class men,
+  while 3rd class women had fewer survivors than 1st or 2nd.
 
 # Deeper Look
 
@@ -214,8 +212,7 @@ df_prop
 ``` r
 df_prop %>% filter(Survived=='Yes') %>%
   ggplot(aes(x=Class,y=Prop,fill=Sex))+
-  geom_col(position='dodge')+
-  facet_grid('Age')
+  geom_col(position='dodge')
 ```
 
     ## Warning: Removed 2 rows containing missing values or values outside the scale range
@@ -237,10 +234,13 @@ df_prop %>% filter(Survived=='Yes') %>%
 **Observations**:
 
 - Write your observations here.
+  - The proportion graph makes distinction between classes and genders
+    more clear, but the proportions on the graph don’t match the table.
 - Is there anything *fishy* going on in your plot?
   - (Your response here) Removed 2 rows containing missing values or
-    values outside the scale range (`geom_col()`). supposedly all first
-    class passengers survived which according to the table is not true
+    values outside the scale range (`geom_col()`). The graph shows that
+    all 1st and 2nd class passengers survived, despite the table listing
+    1st and 2nd class passengers who did not survive.
 
 ### **q5** Create a plot showing the group-proportion of occupants who *did* survive, along with aesthetics for `Class`, `Sex`, *and* `Age`. Document your observations below.
 
@@ -261,14 +261,14 @@ df_prop %>% filter(Survived=='Yes') %>%
 
 **Observations**:
 
-It seems to plot overlapping values on top of eachother which caused the
-error in the previous graph. This graph correctly shows that only first
-and second class children had a 100% survival rate
-
 - (Write your observations here.)
+  - 2nd class men had the lowest survival rate of any group. Only 1st
+    and 2nd class children had a 100% survival rate.
 - If you saw something *fishy* in q4 above, use your new plot to explain
   the fishy-ness.
-  - (Your response here)
+  - It seems to plot overlapping values on top of eachother which caused
+    the error in the previous graph. This graph correctly shows that
+    only first and second class children had a 100% survival rate
 
 # Notes
 

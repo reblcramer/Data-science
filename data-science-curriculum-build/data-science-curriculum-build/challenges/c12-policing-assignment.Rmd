@@ -50,20 +50,24 @@ library(broom)
 ```{r q1-task}
 ## TODO: Download the data, move to your data folder, and load it
 filename <- NA_character_
-df_data <- readRDS(filename)
+df_data <- yg821jf8611_ma_statewide_2020_04_01
 ```
 
 # EDA
 <!-- -------------------------------------------------- -->
 
 ### __q2__ Do your "first checks" on the dataset. What are the basic facts about this dataset?
+```{r}
+glimpse(df_data)
+summary(df_data)
+```
 
 
 **Observations**:
 
 - What are the basic facts about this dataset?
 - (Your responses here)
-- ...
+- columns: row number, date, time, location, county name, raw race, subject race, subject age, subject sex, vehicle type, registration state, search conducted, search basis, stop outcome, contraband found
 
 Note that we have both a `subject_race` and `race_Raw` column. There are a few possibilities as to what `race_Raw` represents:
 
@@ -104,7 +108,7 @@ Between the two hypotheses:
 which is most plausible, based on your results?
 
 - (Your response here)
-unprocessed version of subject race, most race are just renamed ie black to AFRICAN AMERICAN
+unprocessed version of subject race, most races are the same however some races were combined into an other category
 
 ## Vis
 <!-- ------------------------- -->
