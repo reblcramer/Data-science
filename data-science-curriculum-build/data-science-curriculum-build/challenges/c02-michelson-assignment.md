@@ -1,6 +1,6 @@
 Michelson Speed-of-light Measurements
 ================
-(Your name here)
+Becca Cramer
 2020-
 
 - [Grading Rubric](#grading-rubric)
@@ -26,6 +26,7 @@ Michelson Speed-of-light Measurements
       other factors. Are there other patterns in the data that might
       help explain the difference between Michelson’s estimate and
       `LIGHTSPEED_VACUUM`?](#q5-you-have-access-to-a-few-other-variables-construct-a-at-least-three-visualizations-of-velocityvacuum-against-these-other-factors-are-there-other-patterns-in-the-data-that-might-help-explain-the-difference-between-michelsons-estimate-and-lightspeed_vacuum)
+  - [Bibliography](#bibliography)
 
 *Purpose*: When studying physical problems, there is an important
 distinction between *error* and *uncertainty*. The primary purpose of
@@ -155,11 +156,12 @@ df_q1 %>%
 | 2            |  39 |     299858.5 |
 | 1            |  15 |     299808.0 |
 
-**Observations**: - Write your observations here! - While the rounded
-values of mean velocity in 2&3 distinctness samples is equal, the
-unrounded mean is slightly higher in 3 distinctness. - Why might your
-table differ from Michelson’s? - all values in Michelson’s are rounded
-to the nearest 10
+**Observations**: - Write your observations here! - My table does not
+match the example exactly but when rounded to the nearest 10 as
+Michelson’s is the data matches.
+
+Why might your table differ from Michelson’s? - All values in
+Michelson’s are rounded to the nearest 10.
 
 The `Velocity` values in the dataset are the speed of light *in air*;
 Michelson introduced a couple of adjustments to estimate the speed of
@@ -173,8 +175,9 @@ in the dataset.
 
 ``` r
 ## TODO: Adjust the data, assign to df_q2
-df_michelson$VelocityVacuum<-df_michelson$Velocity + 92
-df_q2 <- df_michelson
+df_q2 <-
+  df_michelson %>%
+  mutate(VelocityVacuum = Velocity + 92)
 df_q2
 ```
 
@@ -323,79 +326,50 @@ the time than the real values.
 
 ### **q5** You have access to a few other variables. Construct a **at least three** visualizations of `VelocityVacuum` against these other factors. Are there other patterns in the data that might help explain the difference between Michelson’s estimate and `LIGHTSPEED_VACUUM`?
 
-**Observations**: I can’t figure a pattern within the data that would
-help explain the difference between Michelson’s estimate and
-LIGHTSPEED_VACUUM. It may be measurement error or a variable that wasn’t
-measured at the time such as humidity - Make sure to record observations
-on your graphs!
+**Observations**: There is no pattern in the data that explains the
+difference between Michelson’s estimate and the exact value of the speed
+of light. - Make sure to record observations on your graphs!
 
 ``` r
-df_michelson%>%
-  ggplot(aes(Temp, VelocityVacuum, color=Distinctness ))+
-  geom_point()+
-  geom_smooth() + 
-  geom_hline(
-    yintercept = LIGHTSPEED_MICHELSON,
-    linetype = "dashed"
-  ) + 
-  geom_hline(
-    yintercept = LIGHTSPEED_VACUUM,
-  )
+df_q2%>%
+  ggplot(aes(Temp, VelocityVacuum ))+
+  geom_smooth()
 ```
 
     ## `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 
 ![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+Michelson’s measurements increase as temperature increases.
 
 ``` r
-df_michelson%>%
-  ggplot(aes(Temp, Velocity, color=Distinctness ))+
-  geom_point()+
-  geom_smooth() + 
-  geom_hline(
-    yintercept = LIGHTSPEED_MICHELSON,
-    linetype = "dashed"
-  ) + 
-  geom_hline(
-    yintercept = LIGHTSPEED_VACUUM,
-  )
+df_q2%>%
+  ggplot(aes(Temp, VelocityVacuum, color=Distinctness ))+
+  geom_point()
 ```
 
-    ## `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
-
 ![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
+Distinctness is generally higher for warmer temperatures, but very few
+points are less than or equal to the exact value for the speed of light.
 
 ``` r
-df_michelson%>%
-  ggplot(aes(Date,VelocityVacuum))+
-  geom_point(aes(color=Temp)) + 
-  geom_hline(
-    yintercept = LIGHTSPEED_MICHELSON,
-    linetype = "dashed"
-  ) + 
-  geom_hline(
-    yintercept = LIGHTSPEED_VACUUM,
-  )
+df_q2%>%
+  ggplot(aes( Distinctness, VelocityVacuum ))+
+  geom_boxplot()
 ```
 
 ![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
+Michelson’s speed estimates increase with distictness, but an average of
+distinctness 1 points still results in an estimate higher than the exact
+value.
 
-``` r
-df_michelson%>%
-  ggplot()+
-  geom_point(aes(Date,Velocity, color = "In Air"))+
-  geom_point(aes(Date,VelocityVacuum, color="In Vacuum"))
-```
-
-![](c02-michelson-assignment_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
-\## Bibliography
+## Bibliography
 
 - \[1\] Michelson, [Experimental Determination of the Velocity of
   Light](https://play.google.com/books/reader?id=343nAAAAMAAJ&hl=en&pg=GBS.PA115)
-  (1880)
+  1880) 
 - \[2\] Henrion and Fischhoff, [Assessing Uncertainty in Physical
   Constants](https://www.cmu.edu/epp/people/faculty/research/Fischoff-Henrion-Assessing%20uncertainty%20in%20physical%20constants.pdf)
-  (1986)
+  1986) 
 - \[3\] BYU video about a [Fizeau-Foucault
   apparatus](https://www.youtube.com/watch?v=Ik5ORaaeaME), similar to
   what Michelson used.
