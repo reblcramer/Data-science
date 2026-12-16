@@ -1,6 +1,6 @@
 ---
 title: "US Income"
-author: "(Your name here)"
+author: "Becca Cramer"
 date: 202X-XX-XX
 output:
   github_document:
@@ -113,22 +113,22 @@ This dataset is in desperate need of some *tidying*. To simplify the task, we'll
 *Hint*: You can do this in a single pivot using the `".value"` argument and a `names_pattern` using capture groups `"()"`. Remember that you can use an OR operator `|` in a regex to allow for multiple possibilities in a capture group, for example `"(Estimate|Margin of Error)"`.
 
 ```{r q3-task}
-df_q3_1 <-
+df_q3 <-
   df_income %>%
   select(
     Geography,
     contains("Geographic"),
     # This will select only the numeric d-person family columns;
     # it will ignore the annotation columns
-    contains("median") & matches("\\d-person families") & !contains("Annotation of")) %>%
-  drop_na()
-df_q3_1
- df_q3_1 %>%
-  mutate() %>%
+    contains("median") & matches("\\d-person families") & !contains("Annotation of")
+  ) %>%
+  mutate(across(contains("median"), as.numeric)) %>%
+  ## TODO: Pivot the data, rename the columns
+  drop_na() %>%
   pivot_longer(
-    cols = c(Geography),
+    cols = c(-Geography, -contains("Geographic")),
     names_to = c(".value", "category"),
-    names_pattern = "(Estimate|Margin of Error)!!.?!!.?!!(.*)"
+    names_pattern = "(Estimate|Margin of Error)!!.*?!!.*?!!(.*)"
   ) %>%
   rename(
     # id = "Geography", NOTE: the instructions above are wrong
@@ -165,8 +165,18 @@ $$/text{MOE} = 1.645 /times /text{SE}.$$
 ### **q4** Convert the margin of error to standard error. Additionally, compute a 99% confidence interval on income, and normalize the standard error to `income_CV = income_SE / income_estimate`. Provide these columns with the names `income_SE, income_lo, income_hi, income_CV`.
 
 ```{r q4-task}
+moe <- 1.645
+confidence <- 0.99
+z_c <- qnorm( 1 - (1 - confidence) / 2 )
 
-df_q4
+df_q4 <- 
+  df_q3 %>% 
+  mutate(
+    income_SE = income_moe / moe,
+    income_lo = income_estimate - (z_c * income_SE),
+    income_hi = income_estimate + (z_c * income_SE),
+    income_CV = income_SE / income_estimate
+  )
 ```
 
 Use the following tests to check your work:
@@ -221,7 +231,7 @@ One last wrangling step: We need to join the two datasets so we can compare popu
 ```{r q5-task}
 ## TODO: Join df_q4 and df_pop by the appropriate column
 
-df_data
+df_data <- left_join(df_q4,df_pop, by= "Geography")
 ```
 
 # Analysis
@@ -260,13 +270,14 @@ df_data %>%
 **Observations**:
 
 - Document your observations here.
-  - (Your response here)
+  - The household income for 2 person families is significantly lower than any other group.
+  - 4,5 and 6 person family income values are typically very similar.
   - (Your response here)
   - ...
 - Can you confidently distinguish between household incomes in Suffolk county? Why or why not?
-  - (Your response here)
+  - I'm not sure I fully understand the question but you cannot determine the number of family members based off household income in Suffolk county as the ranges overlap considerably
 - Which counties have the widest confidence intervals?
-  - (Your response here)
+  - Hampshire and Berkshire counties 6 person family values have the widest confidence intervals.
 
 In the next task you'll investigate the relationship between population and uncertainty.
 
@@ -275,14 +286,28 @@ In the next task you'll investigate the relationship between population and unce
 *Hint*: Remember that standard error is a function of *both* variability (e.g. variance) and sample size.
 
 ```{r q7-task}
+df_data2 <-
+  df_data %>%
+  mutate(
+    ...5 = NULL
+  )
+
+df_data2 %>%
+  drop_na() %>%
+  ggplot(aes(
+    x = population_estimate, 
+    y = income_SE 
+  )) +
+  geom_point() 
+
 ```
 
 **Observations**:
 
 - What *overall* trend do you see between `SE` and population? Why might this trend exist?
-  - (Your response here)
+  - almost perfect log graph
 - What does this *overall* trend tell you about the relative ease of studying small vs large counties?
-  - (Your response here)
+  - very small counties are much more difficult to collect accurate data on than medium or large counties, but the difference between medium and large counties is small.
 
 # Going Further
 
@@ -293,12 +318,51 @@ Now it's your turn! You have income data for every county in the United States: 
 ### **q8** Pose your own question about the data. Create a visualization (or table) here, and document your observations.
 
 ```{r q8-task}
-## TODO: Pose and answer your own question about the data
+# looking at VA counties
+wid <- 0.5
+
+df_data %>%
+  filter(str_detect(geographic_area_name, "Virginia")) %>%
+  mutate(
+    county = str_remove(geographic_area_name, " County,.*$"),
+    county = fct_reorder(county, income_estimate)
+  ) %>%
+  
+  ggplot(aes(county, income_estimate, color = category)) +
+  geom_errorbar(
+    aes(ymin = income_lo, ymax = income_hi),
+    position = position_dodge(width = wid)
+  ) +
+  geom_point(position = position_dodge(width = wid)) +
+  
+  coord_flip() +
+  labs(
+    x = "County",
+    y = "Median Household Income"
+  )
+  
+  coord_flip() +
+  labs(
+    x = "County",
+    y = "Median Household Income"
+  )
+
+df_data %>%
+  filter(str_detect(geographic_area_name, "Virginia")) %>%
+  
+  ggplot(aes(population_estimate, income_estimate)) +
+
+  geom_point()
+  
+
+  
 ```
 
 **Observations**:
 
-- Document your observations here
+- The equivalent of the q6 graph for Virginia is entirely unreadable due to the increased number of counties
+- Income vs population for Virginia doesnt seem super useful although I can tell there are multiple points per county as Fairfax is the only county with a population above 1 million in the state.
+- 
 
 Ideas:
 

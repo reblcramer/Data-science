@@ -66,15 +66,15 @@ NB. When Zach counted the homes (on 2025-01-08), he found 20 unoccupied out of 5
 **Observations**:
 
 - What is the total number of homes in Helvig?
-  - (Your response here)
+  - 653
 - What is the number of unoccupied homes? (*Hint*: This is not given anywhere. You will have to count them!)
-  - (Your response here)
+  - 30
 - What percent of homes are *occupied*?
-  - (Your response here)
+  - 95.4
 - Are there any sources of *real* uncertainty in the percent occupied you calculated?
-  - (Your response here)
+  - No, the data is all created by the simulation.
 - Are there any sources of *erroneous* uncertainty in the percent occupied you calculated?
-  - (Your response here)
+  - I might be bad at counting
 
 Zach looked at the first 25 homes in Helvig and recorded the `age` and `name` of every person in those homes. These people are provided in `helvig-seq.csv`.
 
@@ -135,8 +135,9 @@ Complete the code below to draw a sample of size `n=25`. Replace `n_houses` with
 ## TASK: Set the parameters for this code block
 
 ## Select a random sample of houses
-# n_houses <- ??? # Total number of houses
-# n_sample <- ???  # Desired sample size
+ n_houses <- 653 # Total number of houses
+ n_sample <- 25
+ # Desired sample size
 
 set.seed(101)   # Set a seed for reproducibility
 

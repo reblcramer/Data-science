@@ -49,8 +49,8 @@ library(broom)
 
 ```{r q1-task}
 ## TODO: Download the data, move to your data folder, and load it
-filename <- NA_character_
-df_data <- yg821jf8611_ma_statewide_2020_04_01
+filename <- "./data/MA_policing.rds"
+df_data <- readRDS(filename)
 ```
 
 # EDA
@@ -80,6 +80,12 @@ Let's try to distinguish between these two possibilities.
 
 ```{r q3-task}
 ## TODO: Determine the factor levels for subject_race and raw_Race
+df_data %>%
+  pull(raw_Race) %>%
+  unique() 
+df_data %>%
+  pull(subject_race) %>%
+  unique() 
 ```
 
 **Observations**:
@@ -87,7 +93,9 @@ Let's try to distinguish between these two possibilities.
 - What are the unique values for `subject_race`?
 - What are the unique values for `raw_Race`?
 - What is the overlap between the two sets?
+white, hispanic, black, asian/pacific islander
 - What is the difference between the two sets?
+
 
 ### __q4__ Check whether `subject_race` and `raw_Race` match for a large fraction of cases. Which of the two hypotheses above is most likely, based on your results?
 
@@ -108,20 +116,47 @@ Between the two hypotheses:
 which is most plausible, based on your results?
 
 - (Your response here)
-unprocessed version of subject race, most races are the same however some races were combined into an other category
+unprocessed version of subject race, most races are the same however some races were combined into an other category and "A"s were changed
 
 ## Vis
 <!-- ------------------------- -->
 
 ### __q5__ Compare the *arrest rate*---the fraction of total cases in which the subject was arrested---across different factors. Create as many visuals (or tables) as you need, but make sure to check the trends across all of the `subject` variables. Answer the questions under *observations* below.
+```{r }
+df_data %>%
+  group_by(subject_age) %>%
+  summarise(
+    total_stops = n(),
+    arrests = sum(arrest_made == TRUE, na.rm = TRUE),
+    arrest_rate = arrests / total_stops
+  ) %>%
+  ggplot(aes(
+    x = subject_age,
+    y = arrest_rate
+  )) +
+  geom_col()
+df_data %>%
+  group_by(subject_age) %>%
+  filter(subject_age<20)%>%
+  summarise(
+    total_stops = n(),
+    arrests = sum(arrest_made == TRUE, na.rm = TRUE),
+    arrest_rate = arrests / total_stops
+  ) %>%
+  ggplot(aes(
+    x = subject_age,
+    y = arrest_rate
+  )) +
+  geom_col()
 
-(Note: Create as many chunks and visuals as you need)
+```
+  
 
 
 **Observations**:
 
 - How does `arrest_rate` tend to vary with `subject_age`?
-  - (Your response here)
+  - high under 16 (unlicensed drivers), dips then increases again around 25
 - How does `arrest_rate` tend to vary with `subject_sex`?
   - (Your response here)
 - How does `arrest_rate` tend to vary with `subject_race`?
@@ -153,9 +188,9 @@ fit_q6 %>% tidy()
 **Observations**:
 
 - Which `subject_race` levels are included in fitting the model?
-  - (Your response here)
+  - white, black hispanic
 - Which `subject_race` levels have terms in the model?
-  - (Your response here)
+  - white and hispanic
 
 You should find that each factor in the model has a level *missing* in its set of terms. This is because R represents factors against a *reference level*: The model treats one factor level as "default", and each factor model term represents a change from that "default" behavior. For instance, the model above treats `subject_sex==male` as the reference level, so the `subject_sexfemale` term represents the *change in probability* of arrest due to a person being female (rather than male).
 
@@ -168,6 +203,17 @@ By default `glm` uses the first factor level present as the reference level. The
 ```{r q7-task}
 ## TODO: Re-fit the logistic regression, but set "white" as the reference
 ## level for subject_race
+fit_q7 <- 
+  glm(
+    formula = arrest_made ~ subject_age + subject_race + subject_sex,
+    data = df_data %>%
+      mutate(subject_race = fct_relevel(subject_race, "white")) %>%
+      filter(
+        !is.na(arrest_made),
+        subject_race %in% c("white", "black", "hispanic")
+      ),
+    family = "binomial"
+  )
 
 fit_q7 %>% tidy()
 ```
@@ -183,7 +229,7 @@ fit_q7 %>% tidy()
   - arrests may be higher in certain districts which have different demographics
   -
 - Look at the set of variables in the dataset; do any of the columns relate to a potential explanation you listed?
-  - latitude and longitude columns exist but are most frequently empty
+  - town of stop is a column
   - percentage of vehicles officers cite probable cause to search
   - no data to support consented vs declined searches
 
@@ -194,24 +240,66 @@ One way we can explain differential arrest rates is to include some measure indi
 ```{r q8-task}
 ## TODO: Repeat the modeling above, but control for whether contraband was found
 ## during the police stop
+fit_q8<-
+  glm(
+    formula = 
+      arrest_made ~ subject_age + subject_race + subject_sex + contraband_found,
+    data = df_data %>%
+      mutate(subject_race = fct_relevel(subject_race, "white")) %>%
+      filter(
+        !is.na(arrest_made),
+        subject_race %in% c("white", "black", "hispanic")
+      ),
+    family = "binomial"
+  )
 fit_q8 %>% tidy()
 ```
 
 **Observations**:
 
 - How does controlling for found contraband affect the `subject_race` terms in the model?
-  - (Your response here)
+  - It makes the difference in probablity of arrest by race less drastic
 - What does the *finding of contraband* tell us about the stop? What does it *not* tell us about the stop?
-  - (Your response here)
+  - It tells us that police had a reason for arrest. 
+  - Not  finding contraband does not mean it wasnt there.
+  - Does not tell us if definition of contraband was treated equally by every officer in every district.
 
 ### __q9__ Go deeper: Pose at least one more question about the data and fit at least one more model in support of answering that question.
 
 Is the ratio of citations to warnings dependent on race?
+```{r q7-task}
+## TODO: Re-fit the logistic regression, but set "white" as the reference
+## level for subject_race
+fit_q9 <- 
+  glm(
+    formula = warning_issued ~ subject_age + subject_race + subject_sex,
+    data = df_data %>%
+      mutate(subject_race = fct_relevel(subject_race, "white")) %>%
+      filter(
+        !is.na(arrest_made),
+        subject_race %in% c("white", "black", "hispanic")
+      ),
+    family = "binomial"
+  )
+fit_q9_1 <- 
+  glm(
+    formula = citation_issued ~ subject_age + subject_race + subject_sex,
+    data = df_data %>%
+      mutate(subject_race = fct_relevel(subject_race, "white")) %>%
+      filter(
+        !is.na(arrest_made),
+        subject_race %in% c("white", "black", "hispanic")
+      ),
+    family = "binomial"
+  )
 
+fit_q9 %>% tidy()
+fit_q9_1 %>% tidy()
+```
 **Observations**:
 
 - Document your question and findings
-
+Black and Hispanic subjects were both less likely to recieve a warning and more likely to recieve a citation when compared to white subjects.
 ## Further Reading
 <!-- -------------------------------------------------- -->
 

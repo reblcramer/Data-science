@@ -77,7 +77,7 @@ summary(df_psaap)
 ```
 
 **Observations**:
-there are a lot of variables
+there are a lot of variables, and I'm not sure what a lot of them mean. 
 - 
 
 The important variables in this dataset are:
