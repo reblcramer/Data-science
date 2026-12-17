@@ -106,7 +106,6 @@ you’ll be responsible for doing another cycle of EDA on your own!
 dataset?
 
 ``` r
-## TASK: Do your "first checks" here!
 summary(gapminder)
 ```
 
@@ -202,24 +201,24 @@ can.
 
 ``` r
 ## TASK: Create a visual of gdpPercap vs continent
+
 gapminder%>% filter(year==year_min)%>%
-  ##filter_out(gdpPercap>90000)%>%
 ggplot(aes(continent,gdpPercap))+
-geom_boxplot(outlier.shape = NA)
+geom_boxplot(outliers = FALSE)
 ```
 
 ![](c04-gapminder-assignment_files/figure-gfm/q2-task-1.png)<!-- -->
 
-**Observations**:
-
-- Write your observations here
+**Observations**: Oceania much higher GDP per capita than other
+continents, also narrower range. Africa has the lowest GDP per capita,
+Europe has the most varied GDP per capita.
 
 **Difficulties & Approaches**:
 
 - Write your challenges and your approach to solving them Theres an
   outlier in Asia significantly higher than any other data points which
   makes all the other points look squished. To make a readable graph I
-  filtered out points over 90,000.
+  removed outlier markers from the graph.
 
 ### **q3** You should have found *at least* three outliers in q2 (but possibly many more!). Identify those outliers (figure out which countries they are).
 
@@ -229,7 +228,8 @@ geom_boxplot(outlier.shape = NA)
 
 cont<- c("Asia", "Africa", 'Europe','Americas', 'Oceania')
 for (x in cont) {
- contGdp<-gapminder%>%filter(continent==x,year==year_min)
+ contGdp<-gapminder%>%
+   filter(continent==x,year==year_min)
  out<-boxplot.stats(contGdp$gdpPercap)$out
  outInd <- which(contGdp$gdpPercap %in% c(out))
  print(contGdp[outInd,c(1,6)])
@@ -261,11 +261,10 @@ for (x in cont) {
     ## # A tibble: 0 × 2
     ## # ℹ 2 variables: country <fct>, gdpPercap <dbl>
 
-**Observations**:
-
-- Identify the outlier countries from q2
-  - Bahrain, Kuwait, Angola, Gabon, South Africa, Switzerland, Canada,
-    United States, Venezuela
+**Observations**: Kuwait is an extreme outlier, almost 10 times greater
+than the next highest GDP per capita. - Identify the outlier countries
+from q2 - Bahrain, Kuwait, Angola, Gabon, South Africa, Switzerland,
+Canada, United States, Venezuela
 
 *Hint*: For the next task, it’s helpful to know a ggplot trick we’ll
 learn in an upcoming exercise: You can use the `data` argument inside
@@ -277,13 +276,12 @@ label:
 ## NOTE: No need to edit, use ideas from this in q4 below
 gapminder %>%
   filter(year == max(year)) %>%
-
   ggplot(aes(continent, lifeExp)) +
-  geom_boxplot() +
-  geom_point(
-    data = . %>% filter(country %in% c("United Kingdom", "Japan", "Zambia")),
-    mapping = aes(color = country),
-    size = 2
+    geom_boxplot() +
+    geom_point(
+      data = . %>% filter(country %in% c("United Kingdom", "Japan", "Zambia")),
+      mapping = aes(color = country),
+      size = 2
   )
 ```
 
@@ -302,7 +300,16 @@ geom_boxplot()+
   facet_grid('year')+
   scale_y_continuous(trans = 'log10')+
     geom_point(
-    data = . %>% filter(country %in% c('Bahrain', 'Kuwait', 'Angola', 'Gabon', 'South Africa', 'Switzerland', 'Canada', 'United States', 'Venezuela')),
+    data = . %>% filter(country %in% 
+                          c('Bahrain',
+                            'Kuwait', 
+                            'Angola', 
+                            'Gabon', 
+                            'South Africa',
+                            'Switzerland',
+                            'Canada', 
+                            'United States', 
+                            'Venezuela')),
     mapping = aes(color = country),
     size = 2
   )
@@ -327,19 +334,17 @@ the relationship between variables, or something else entirely.
 
 ### **q5** Create *at least* three new figures below. With each figure, try to pose new questions about the data.
 
+Has life expectancy in each continent changed over time?
+
 ``` r
 ## TASK: Your first graph
 gapminder%>% filter(year==c(year_min,year_max))%>%
-ggplot(aes(continent,lifeExp))+
-geom_boxplot()+
-  facet_grid('year')
+  ggplot(aes(continent,lifeExp))+
+    geom_boxplot()+
+    facet_grid('year')
 ```
 
 ![](c04-gapminder-assignment_files/figure-gfm/q5-task1-1.png)<!-- -->
-
-``` r
-cont<- c("Asia", "Africa", 'Europe','Americas', 'Oceania')
-```
 
 - (Your notes and observations here) Life expectancies for all
   continents have increased over time. Africa has a significantly lower
@@ -349,7 +354,7 @@ cont<- c("Asia", "Africa", 'Europe','Americas', 'Oceania')
 ``` r
 ## TASK: Your second graph
 gapminder%>% filter(year>=2000)%>%
-ggplot(aes(gdpPercap,lifeExp))+
+  ggplot(aes(gdpPercap,lifeExp))+
   geom_point()
 ```
 
@@ -364,8 +369,9 @@ around 5000.
 
 ``` r
 ## TASK: Your third graph
-gapminder%>% filter(year>=2000)%>%
-ggplot(aes(pop,lifeExp))+
+gapminder%>% 
+  filter(year>=2000)%>%
+  ggplot(aes(pop,lifeExp))+
   geom_point()+
   scale_x_continuous(trans = 'log10')
 ```
