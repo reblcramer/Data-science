@@ -137,6 +137,7 @@ df_q3 <-
     income_moe = "Margin of Error"
   ) %>%
   glimpse()
+
 ```
 
 Use the following tests to check your work:
@@ -341,11 +342,7 @@ df_data %>%
     y = "Median Household Income"
   )
   
-  coord_flip() +
-  labs(
-    x = "County",
-    y = "Median Household Income"
-  )
+
 
 df_data %>%
   filter(str_detect(geographic_area_name, "Virginia")) %>%
@@ -361,8 +358,21 @@ df_data %>%
 **Observations**:
 
 - The equivalent of the q6 graph for Virginia is entirely unreadable due to the increased number of counties
-- Income vs population for Virginia doesnt seem super useful although I can tell there are multiple points per county as Fairfax is the only county with a population above 1 million in the state.
-- 
+- Income vs population for Virginia doesn't seem super useful although I can tell there are multiple points per county as Fairfax is the only county with a population above 1 million in the state.
+
+```{r}
+
+df_data %>%
+  mutate(
+    county = str_remove(geographic_area_name, " County,.*$"),
+    county = fct_reorder(county, income_estimate)
+  ) %>%
+  filter(county %in% c("Fairfax","Loudoun","Alexandria", "Suffolk"))|>
+  ggplot(aes(population_estimate, income_estimate)) +
+  
+  geom_point()
+
+```
 
 Ideas:
 

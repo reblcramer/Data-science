@@ -80,7 +80,7 @@ That's the high-level view; now let's dig into the details.
 ```{r q1-task}
 ## TASK: Load the census bureau data with the following tibble name.
 
-df_pop <- read.csv("C:/Users/rcramer/Desktop/FA26/Data Science/GitHub/Data-science/Data-science/data-science-curriculum-build/data-science-curriculum-build/challenges/data/ACSDT5Y2018.B01003.csv",skip = 1)
+df_pop <- read.csv("C:/Users/rcramer/Desktop/FA26/Data Science/GitHub/Data-science/Data-science/data-science-curriculum-build/data-science-curriculum-build/challenges/data/ACSDT5Y2018.B01003.csv",skip = 1, header = T)[,-c(4,5)]
 ```
 
 *Note*: You can find information on 1-year, 3-year, and 5-year estimates [here](https://www.census.gov/programs-surveys/acs/guidance/estimates.html). The punchline is that 5-year estimates are more reliable but less current.
@@ -139,7 +139,7 @@ To join these datasets, we'll need to use [FIPS county codes](https://en.wikiped
 ## TASK: Create a `fips` column by extracting the county code
 
 df_q3 <- df_pop|> mutate(fips=str_sub(Geography,-5,-1))
-df_q3
+
 ```
 
 Use the following test to check your answer.
@@ -160,7 +160,12 @@ print("Very good!")
 ```{r q4-task}
 ## TASK: Join df_covid and df_q3 by fips.
 ?join
-df_q4 <- left_join(df_covid,df_q3,join_by('fips'))
+df_q4 <- 
+  left_join(
+    df_covid,
+    df_q3,
+    join_by('fips')
+    )
 
 ```
 
@@ -225,7 +230,10 @@ Now that we've done the hard work of loading and wrangling the data, we can fina
 ```{r q5-task}
 ## TASK: Normalize cases and deaths
 df_normalized <-
-  df_data |> mutate(cases_per100k=cases/population*100000,deaths_per100k=deaths/population*100000)
+  df_data |> 
+  mutate(
+    cases_per100k=cases/population*100000,
+    deaths_per100k=deaths/population*100000)
 ```
 
 You may use the following test to check your work.
